@@ -176,8 +176,8 @@ class SkillStoreTest {
         val base = store(bundled = mapOf(parsed.name to SkillStore.BundledSkill(parsed.name, raw, files)))
         assertTrue(base.view(parsed.name).isSuccess)
         val paths = Regex("`((?:references|templates)/[^`]+)`").findAll(raw).map { it.groupValues[1] }.toList()
-        assertEquals(7, paths.size)
         assertEquals(files.keys, paths.toSet())
+        assertEquals(files.size, paths.size)
         paths.forEach { assertTrue(it, base.view(parsed.name, it).getOrThrow().content.isNotBlank()) }
     }
 
