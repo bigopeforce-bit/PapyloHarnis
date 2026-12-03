@@ -1079,7 +1079,7 @@ class AgentEngine(
             val blocked = ToolResult(
                 false,
                 "Blocked unchanged retry: this exact ${call.name} call already failed deterministically. " +
-                    "$previous Change the inputs or inspect current state before retrying.",
+                    "$previous Inspect current state (read_file/device_screen) and change inputs before retrying.",
             )
             emitEvent(AgentEvent.ToolMessageCommitted(ChatMessage(role = Role.TOOL, text = blocked.output,
                 toolCallId = call.id, toolName = call.name, isError = true)))
