@@ -984,8 +984,10 @@ class RunManager(
 
             is AgentEvent.Retrying -> {
                 val seconds = (event.delayMs / 1000.0).let { if (it < 1) "<1" else "%.0f".format(it) }
+                val max = RetryPolicy.MAX_RETRIES
+                val attempt = event.attempt.coerceAtLeast(1)
                 live.update {
-                    it.copy(retryStatus = "Retrying in ${seconds}s (attempt ${event.attempt}): ${event.reason}", codeDrafts = emptyMap())
+                    it.copy(retryStatus = "Retrying in ${seconds}s (attempt $attempt/$max): ${event.reason}", codeDrafts = emptyMap())
                 }
             }
 
