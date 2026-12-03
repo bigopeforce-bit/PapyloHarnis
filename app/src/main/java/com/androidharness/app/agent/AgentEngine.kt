@@ -1101,9 +1101,14 @@ class AgentEngine(
     )
 
     private fun withSelfDebugHint(call: ToolCallData, result: ToolResult): ToolResult {
-        if (result.ok || call.name !in selfToolNames) return result
-        val hint = "\n\n[O2OAgent self-debug] This tool is part of O2OAgent itself. If this looks like an app bug rather than bad input, load the o2oagent-self-debug skill now: check o2o_crash_log, read_logcat and the screen before retrying or reporting the failure."
-        return result.copy(output = result.output + hint)
+        if (result.ok) return result
+        val out = result.output
+        val recovery = toolRecoveryHint(call.name, out)
+        val selfHint = if (call.name in selfToolNames)
+            "\n\n[O2OAgent self-debug] This tool is part of O2OAgent itself. If this looks like an app bug rather than bad input, load the o2oagent-self-debug skill now: check o2o_crash_log, read_logcat and the screen before retrying or reporting the failure."
+        else ""
+        val extra = listOf(recovery, selfHint).filter { it.isNotBlank() }.joinToString("")
+        return if (extra.isBlank()) result else result.copy(output = out + extra)
     }
 
     private fun toolCallSignature(call: ToolCallData): String {
@@ -2105,8 +2110,17 @@ class AgentEngine(
         return lines.take(i + 1).joinToString("\n").trimEnd() to opts.take(8)
     }
 
-    private fun recentMemoryQuery(history: List<ChatMessage>): String = history.filter { it.role == Role.USER }
-        .takeLast(3).joinToString("\n") { it.text.take(2_000) }
+    private fun recentMemoryQuery(history: List<ChatMessage>): String {
+        val userText = history.filter { it.role == Role.USER }
+            .takeLast(4).joinToString("\n") { it.text.take(2_000) }
+        val recentFailures = history.takeLast(12)
+            .filter { it.role == Role.TOOL && it.isError }
+            .mapNotNull { it.toolName?.takeIf(String::isNotBlank) }
+            .distinct()
+            .take(4)
+        return if (recentFailures.isEmpty()) userText else
+            (userText + "\nRecent tool issues: " + recentFailures.joinToString(", ")).take(8_500)
+    }
 
     private suspend fun chatSystemPrompt(
         sessionId: String?,

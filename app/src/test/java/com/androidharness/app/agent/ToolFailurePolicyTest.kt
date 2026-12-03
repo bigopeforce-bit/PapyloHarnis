@@ -31,4 +31,18 @@ class ToolFailurePolicyTest {
         assertNull(emptyArgumentsHint("write_file", """{"path":"x"}""", schema))
         assertNull(emptyArgumentsHint("git_log", "{}", Json.parseToJsonElement("""{"type":"object","properties":{}}""").jsonObject))
     }
+
+    @Test fun `recovery hints guide next action without being immutable`() {
+        val device = toolRecoveryHint("device_click", "Timed out waiting for UI")
+        assertTrue(device.contains("device_screen"))
+        assertNull(immutableToolFailureHint(ToolResult(false, "Timed out waiting for UI")))
+
+        val edit = toolRecoveryHint("edit_file", "old_string does not match current contents")
+        assertTrue(edit.contains("Re-read"))
+        val missing = toolRecoveryHint("read_file", "No such file: foo.kt")
+        assertTrue(missing.contains("list_dir/search_files"))
+        val cmd = toolRecoveryHint("shell", "bash: rg: command not found")
+        assertTrue(cmd.contains("env_status"))
+        assertEquals("", toolRecoveryHint("shell", "exit code: 1"))
+    }
 }

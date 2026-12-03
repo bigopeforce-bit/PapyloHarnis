@@ -15,6 +15,24 @@ internal fun immutableToolFailureHint(result: ToolResult): String? {
     }) "Fix the tool name or arguments before retrying." else null
 }
 
+/** Actionable recovery hint appended to failed tool outputs; not cached as immutable. */
+internal fun toolRecoveryHint(toolName: String, output: String): String {
+    val text = output.lowercase()
+    return when {
+        toolName.startsWith("device_") && ("timed out" in text || "could not be verified" in text) ->
+            "\n\n[Recovery] Check current state with device_screen before retrying. Do not claim the action succeeded."
+        toolName.startsWith("device_") && ("permission" in text || "privileged shell" in text || "accessibility" in text) ->
+            "\n\n[Recovery] Report the missing backend plainly; ask the user to enable Accessibility/Shizuku/Wireless ADB/root in Settings if needed."
+        (toolName == "edit_file" || toolName == "multi_edit" || toolName == "apply_patch") && !output.startsWith("Missing required argument:", ignoreCase = true) ->
+            "\n\n[Recovery] Re-read the affected file before retrying; the content may have changed."
+        toolName == "read_file" && ("not found" in text || "no such file" in text) ->
+            "\n\n[Recovery] Use list_dir/search_files to locate the correct path before retrying."
+        toolName == "shell" && "command not found" in text ->
+            "\n\n[Recovery] Check env_status/runtime availability and use an available Android-native alternative when possible."
+        else -> ""
+    }
+}
+
 /**
  * A model that keeps sending `{}` to a tool with required parameters copies that
  * from its own history. Prefixed to the tool's own failure so the model learns which
