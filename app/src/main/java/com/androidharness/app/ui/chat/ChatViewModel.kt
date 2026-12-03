@@ -2175,8 +2175,11 @@ class ChatViewModel(
                             compactionProvider = event.config
                             if (sessionId == sid) _state.update { it.copy(compactionNote = event.reason) }
                         }
-                        is com.androidharness.app.llm.StreamEvent.Retrying -> if (sessionId == sid)
-                            _state.update { it.copy(compactionNote = "Retrying summary · attempt ${event.attempt} · ${event.reason}") }
+                        is com.androidharness.app.llm.StreamEvent.Retrying -> if (sessionId == sid) {
+                            val max = com.androidharness.app.agent.RetryPolicy.MAX_RETRIES
+                            val attempt = event.attempt.coerceAtLeast(1)
+                            _state.update { it.copy(compactionNote = "Retrying summary · attempt $attempt/$max · ${event.reason}") }
+                        }
                         else -> Unit
                     } }) }
                 val before = c.sessions.commitCompaction(sid, summary, snapshot)
