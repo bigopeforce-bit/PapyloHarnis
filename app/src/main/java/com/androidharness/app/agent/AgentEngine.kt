@@ -1096,6 +1096,7 @@ class AgentEngine(
     /** Tool names that are part of O2OAgent itself; a failure here may be an app bug. */
     private val selfToolNames = setOf(
         "o2o_crash_log", "read_logcat", "device_screen", "device_screenshot", "device_input",
+        "device_wait", "device_find", "device_open_url", "device_apps",
         "app_settings_find", "app_settings_list", "app_settings_change",
     )
 

@@ -23,6 +23,7 @@ Use `skill_view(name="androidharness-environment", file_path="…")`:
 
 - Files, project selection, storage or skills: `references/workspaces-and-paths.md`.
 - Shizuku, root, normal access, verified identity or system commands: `references/device-access.md`.
+- Device-control heuristics (observe-act-verify, UI cues, safety/confirm, wait/retry): `references/device-tips.md`.
 - Packages, Java, DEX, APK builds, native binaries or shared-storage errors: `references/packages-and-builds.md`.
 - Choosing file, search, browser, Git, rich-response or artifact tools: `references/tools-and-workflows.md`.
 - Lost files, undo, interrupted jobs, large output or diagnostics: `references/recovery-and-diagnostics.md`.

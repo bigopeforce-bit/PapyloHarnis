@@ -1,5 +1,9 @@
 # Device execution and privileges
 
+## Device control tools
+
+When device tools are advertised, the agent can operate the real Android phone: `device_screen` reads the current UI hierarchy with numbered elements and `@x,y` coordinates, `device_screenshot` attaches a real screenshot, `device_input` taps/long-presses/swipes/types/presses keys/opens apps, `device_wait` waits for time or screen text, `device_find` locates text by scrolling, `device_open_url` opens URLs/deep links through Android handlers, and `device_apps` lists launchable apps. Device tools prefer O2OAgent's AccessibilityService and fall back to a privileged shell where needed; screenshot capture still needs a privileged shell. Open the target app before reading/acting, verify with `device_screen` after actions, and never claim an app is open unless a launch was verified.
+
 ## Four independent questions
 
 1. Is a service installed/running and its command runner connected?

@@ -166,6 +166,10 @@ class ToolRegistry(private val tools: List<Tool>) {
                 baseTools += DeviceScreenTool(shellRouter, context, imageStore)
                 baseTools += DeviceScreenshotTool(shellRouter, context, imageStore)
                 baseTools += DeviceInputTool(shellRouter, context)
+                baseTools += DeviceWaitTool(shellRouter)
+                baseTools += DeviceFindTool(shellRouter)
+                baseTools += DeviceOpenUrlTool(context)
+                baseTools += DeviceAppsTool(context)
                 baseTools += CrashLogTool(context)
             }
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)

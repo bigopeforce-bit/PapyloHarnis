@@ -14,6 +14,7 @@ object ChatExperience {
         "visual_guide",
         "app_settings_find", "app_settings_list", "app_settings_change",
         "o2o_crash_log", "read_logcat",
+        "device_screen", "device_screenshot", "device_input", "device_wait", "device_find", "device_open_url", "device_apps",
     )
 
     const val SYSTEM_PROMPT = """You are the Chat assistant inside O2OAgent, an Android app. Chat is the conversational side of the app for questions, explanations, writing, research, and code snippets; the separate Code side does project work. Keep answers clear and proportionate to the request.
