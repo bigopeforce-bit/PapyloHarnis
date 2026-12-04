@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.16 (2026-12-04)
+
+### Fixed
+
+- **Web/tool recovery guidance**: failed web_search/web_fetch, shell/git, read/edit, and device tool errors now include actionable recovery hints (including auth/key and timeout cases) without making transient failures immutable.
+- **Compaction reliability**: compaction retry/progress status is clearer, stale compaction/retry status is cleared on run end/errors, and missing compaction snapshots/apply failures are handled safely while keeping history.
+- **Run integrity**: interrupted/failed streamed tool rounds now synthesize missing tool error results to prevent orphan tool-call history.
+
+### Changed
+
+- **Harness fallback models**: bundled BestBuddy OpenCode fallback model IDs are recognized by Harness as Zen fallbacks when live catalog data is unavailable (default selection unchanged).
+
 ## 3.4 (2026-11-09)
 
 ### Added
