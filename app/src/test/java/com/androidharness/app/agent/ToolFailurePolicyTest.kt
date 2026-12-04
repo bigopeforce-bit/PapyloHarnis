@@ -43,6 +43,10 @@ class ToolFailurePolicyTest {
         assertTrue(missing.contains("list_dir/search_files"))
         val cmd = toolRecoveryHint("shell", "bash: rg: command not found")
         assertTrue(cmd.contains("env_status"))
+        val perm = toolRecoveryHint("shell", "Permission denied")
+        assertTrue(perm.contains("permissions"))
+        val web = toolRecoveryHint("web_fetch", "request timed out")
+        assertTrue(web.contains("URL/network"))
         assertEquals("", toolRecoveryHint("shell", "exit code: 1"))
     }
 }
