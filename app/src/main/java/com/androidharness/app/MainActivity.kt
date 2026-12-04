@@ -104,8 +104,8 @@ class MainActivity : AppCompatActivity() {
             HarnessTheme(
                 themeMode = currentSettings?.themeMode ?: com.androidharness.app.data.ThemeMode.SYSTEM,
                 dynamicColor = currentSettings?.dynamicColor ?: true,
-                progressBarStyle = currentSettings?.progressBarStyle ?: com.androidharness.app.data.ProgressBarStyle.WAVE,
-                colorPalette = currentSettings?.colorPalette ?: com.androidharness.app.data.ColorPalette.BLUE,
+                progressBarStyle = currentSettings?.progressBarStyle ?: com.androidharness.app.data.ProgressBarStyle.FLAT,
+                colorPalette = currentSettings?.colorPalette ?: com.androidharness.app.data.ThemePalette.BLUE,
                 customPalette = currentSettings?.customPalettes?.firstOrNull { it.id == currentSettings.activeCustomPaletteId }
                     ?.takeUnless { currentSettings.dynamicColor || currentSettings.harnessCanvas.adaptColors },
                 canvasSeed = currentSettings?.harnessCanvas?.takeIf { it.adaptColors && com.androidharness.app.data.HarnessCanvasStore.image(this, it.imageId) != null }?.seed,
