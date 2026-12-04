@@ -809,6 +809,8 @@ class AgentEngine(
                 images = listOfNotNull(result.image), artifact = result.artifact,
                 generation = com.androidharness.app.core.GenerationMetadata(execution = result.execution, research = result.research, settings = result.settings, chatHistory = result.chatHistory),
             )
+            var toolMessagesCommitted = false
+            try {
             // Side questions see each finished result while the rest still run.
             fun publishResults() = publishSide(working + calls.mapNotNull { call -> results[call.id]?.let { toolMessage(call, it) } })
             var ordinaryIndex = 0
@@ -886,6 +888,23 @@ class AgentEngine(
                 val result = results.getValue(call.id)
                 working += toolMessage(call, result).withImagesResolved()
                 emit(AgentEvent.ToolFinished(call.id, result))
+            }
+            toolMessagesCommitted = true
+            } finally {
+                if (!toolMessagesCommitted) {
+                    withContext(kotlinx.coroutines.NonCancellable) {
+                        for (call in calls) {
+                            if (results[call.id] == null) {
+                                val result = ToolResult(false, "Tool did not complete: run was interrupted before a result was produced.")
+                                val msg = toolMessage(call, result)
+                                results[call.id] = result
+                                working += msg.withImagesResolved()
+                                emit(AgentEvent.ToolMessageCommitted(msg))
+                                emit(AgentEvent.ToolFinished(call.id, result))
+                            }
+                        }
+                    }
+                }
             }
         }
         } finally {
