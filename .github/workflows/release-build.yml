@@ -25,7 +25,7 @@ jobs:
         run: |
           ndk_version=$(sed -n 's/^.*pinnedNdk = "\([^"]*\)".*$/\1/p' app/build.gradle.kts | head -n 1)
           test -n "$ndk_version"
-          sdkmanager --install "ndk;$ndk_version" "cmake;3.22.1"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_version" "cmake;3.22.1"
 
       - name: Build release APK
         run: ./gradlew :app:assembleRelease --no-daemon
