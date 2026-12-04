@@ -46,7 +46,9 @@ class ToolFailurePolicyTest {
         val perm = toolRecoveryHint("shell", "Permission denied")
         assertTrue(perm.contains("permissions"))
         val web = toolRecoveryHint("web_fetch", "request timed out")
-        assertTrue(web.contains("URL/network"))
+        assertTrue(web.contains("URL/query/network"))
+        val search = toolRecoveryHint("web_search", "rate limit exceeded")
+        assertTrue(search.contains("narrower query"))
         assertEquals("", toolRecoveryHint("shell", "exit code: 1"))
     }
 }

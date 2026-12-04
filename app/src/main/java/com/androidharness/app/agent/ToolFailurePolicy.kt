@@ -33,8 +33,8 @@ internal fun toolRecoveryHint(toolName: String, output: String): String {
             "\n\n[Recovery] Check path/permissions and use an allowed workspace path or Android-native alternative."
         (toolName == "shell" || toolName == "git" || toolName.startsWith("device_")) && ("timed out" in text || "timeout" in text) ->
             "\n\n[Recovery] Inspect current state/logs before retrying; avoid repeating the same command unchanged."
-        toolName == "web_fetch" && ("timed out" in text || "timeout" in text || "unreachable" in text || "failed" in text) ->
-            "\n\n[Recovery] Check the URL/network and try a smaller or different source if needed."
+        (toolName == "web_fetch" || toolName == "web_search") && ("timed out" in text || "timeout" in text || "unreachable" in text || "failed" in text || "rate limit" in text) ->
+            "\n\n[Recovery] Check the URL/query/network and try a narrower query or different source if needed."
         else -> ""
     }
 }
