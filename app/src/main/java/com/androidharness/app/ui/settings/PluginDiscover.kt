@@ -153,6 +153,8 @@ internal fun DiscoverControls(
     categories: List<String>,
     counts: Map<CatalogStatus, Int>?,
     shown: Int?,
+    installAllCount: Int = 0,
+    onInstallAll: (() -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ExpressiveSearchField(query, { onQuery(it.take(160)) }, stringResource(R.string.pm_search_hint), busy = searching, onSearch = onSearch)
@@ -201,6 +203,13 @@ internal fun DiscoverControls(
         if (shown != null) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(pluralStringResource(R.plurals.pm_results, shown, shown), Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (installAllCount > 0 && onInstallAll != null) {
+                TextButton(onClick = onInstallAll) {
+                    Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.pm_install_all_count, installAllCount))
+                }
+            }
             AnimatedVisibility(filter.active > 0 || filter.sort != CatalogSort.RELEVANCE) {
                 TextButton(onClick = { onFilter(CatalogFilter()) }) {
                     Icon(Icons.Outlined.FilterAltOff, null, Modifier.size(18.dp))

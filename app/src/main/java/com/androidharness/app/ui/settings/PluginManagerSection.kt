@@ -88,6 +88,7 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
     var busy by remember { mutableStateOf(false) }
     var preparingOrigin by remember { mutableStateOf<PluginOrigin?>(null) }
     var preparingInput by remember { mutableStateOf(false) }
+    var installQueue by remember { mutableStateOf<List<PluginOrigin>>(emptyList()) }
     var progress by remember { mutableStateOf<PluginProgress?>(null) }
     var operation by remember { mutableStateOf<Job?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -171,6 +172,12 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
                 sections = null
             }
         }
+    }
+    LaunchedEffect(busy, prepared, installer, choices, installQueue, preparingInput) {
+        if (busy || prepared != null || installer != null || choices != null || preparingInput) return@LaunchedEffect
+        val next = installQueue.firstOrNull() ?: return@LaunchedEffect
+        installQueue = installQueue.drop(1)
+        prepare(next)
     }
     fun retain(uri: Uri) { runCatching { container.appContext.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
     val archivePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -313,8 +320,11 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
                 }
                 1 -> {
                     item(key = "discover-controls") {
+                        val installAll = filtered.filter { !it.isInstalled && !it.listing.builtIn }.map { it.listing.origin }
                         DiscoverControls(query, { query = it }, ::search, searching, filter, ::applyFilter, categories,
-                            statusCounts.takeIf { sections != null }, filtered.size.takeIf { !searching && sections != null })
+                            statusCounts.takeIf { sections != null }, filtered.size.takeIf { !searching && sections != null },
+                            installAllCount = if (installQueue.isEmpty()) installAll.size else 0,
+                            onInstallAll = if (installAll.isEmpty() || installQueue.isNotEmpty()) null else {{ installQueue = installAll } })
                     }
                     if (searching || sections == null) item { PluginDiscoverLoading() }
                     else {

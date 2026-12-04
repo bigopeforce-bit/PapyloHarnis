@@ -45,6 +45,8 @@
     <string name="pm_manifest">View manifest</string>
     <string name="pm_install_title">Install plugin</string>
     <string name="pm_install_named">Install %1$s</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">Installing…</string>
     <string name="pm_discover_loading">Finding plugins…</string>
     <string name="pm_discover_loading_hint">Loading marketplaces and community sources.</string>
