@@ -859,6 +859,7 @@ class RunManager(
                     it.copy(
                         runningCalls = it.runningCalls + event.call,
                         currentToolAction = describeToolCall(event.call),
+                        retryStatus = null,
                         codeDrafts = if (preview == null) it.codeDrafts else
                             it.codeDrafts.filterValues { draft -> draft.stage != CodeDraftStage.SAVED && draft.stage != CodeDraftStage.FAILED } - event.call.id +
                                 (event.call.id to preview.copy(stage = CodeDraftStage.WRITING)),
@@ -923,6 +924,7 @@ class RunManager(
                         packageProgress = it.packageProgress - event.callId,
                         pendingApproval = null,
                         subagentSteps = it.subagentSteps - event.callId,
+                        retryStatus = null,
                         codeDrafts = it.codeDrafts.mapValues { (id, draft) ->
                             if (id == event.callId) draft.copy(stage = if (event.result.ok) CodeDraftStage.SAVED else CodeDraftStage.FAILED) else draft
                         },
