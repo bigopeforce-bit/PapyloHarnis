@@ -41,6 +41,7 @@ class PluginManager(
     val marketplaces = MarketplaceStore(File(context.filesDir, "plugins/marketplaces.json"))
     private val previews = File(context.cacheDir, "plugin-previews").apply { mkdirs() }
     private val catalogCache = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, List<PluginListing>>>()
+    val discoverInstallQueue = MutableStateFlow<List<PluginOrigin>>(emptyList())
     init { previews.listFiles().orEmpty().filter { System.currentTimeMillis() - it.lastModified() > 24 * 60 * 60 * 1000 }.forEach { it.deleteRecursively() } }
 
     fun workspaceScope(workspace: WorkspaceFs): String {
