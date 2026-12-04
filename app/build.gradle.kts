@@ -101,8 +101,8 @@ android {
             val storePass = lp.getProperty("RELEASE_STORE_PASSWORD", "")
             val alias = lp.getProperty("RELEASE_KEY_ALIAS", "")
             val keyPass = lp.getProperty("RELEASE_KEY_PASSWORD", "")
-            val releaseKey = rootProject.file(store)
-            if (store.isNotBlank() && releaseKey.exists() && storePass.isNotBlank() && alias.isNotBlank()) {
+            val releaseKey = store.takeIf { it.isNotBlank() }?.let { rootProject.file(it) }
+            if (releaseKey != null && releaseKey.exists() && storePass.isNotBlank() && alias.isNotBlank()) {
                 storeFile = releaseKey
                 storePassword = storePass
                 keyAlias = alias
