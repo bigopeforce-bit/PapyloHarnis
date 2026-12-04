@@ -999,11 +999,20 @@ class RunManager(
             }
 
             is AgentEvent.Compacted -> {
-                val snapshot = requireNotNull(compactionSnapshots[sessionId])
-                val before = sessions.commitCompaction(sessionId, event.summary, snapshot, event.retainedMessageCount)
-                compactionSnapshots.remove(sessionId)
-                controls.update(sessionId) { it.copy(summaryOverride = event.summary, contextAfter = before) }
-                live.update { it.copy(compactionNote = null) }
+                val snapshot = compactionSnapshots.remove(sessionId)
+                if (snapshot == null) {
+                    live.update { it.copy(compactionNote = null, error = "Compaction finished but its snapshot was missing. History was kept; retry /compact if needed.") }
+                } else {
+                    try {
+                        val before = sessions.commitCompaction(sessionId, event.summary, snapshot, event.retainedMessageCount)
+                        controls.update(sessionId) { it.copy(summaryOverride = event.summary, contextAfter = before) }
+                        live.update { it.copy(compactionNote = null) }
+                    } catch (ce: CancellationException) {
+                        throw ce
+                    } catch (e: Exception) {
+                        live.update { it.copy(compactionNote = null, error = "Compaction could not be applied: ${e.message}. History was kept; retry /compact if needed.") }
+                    }
+                }
             }
 
             is AgentEvent.Error -> {
