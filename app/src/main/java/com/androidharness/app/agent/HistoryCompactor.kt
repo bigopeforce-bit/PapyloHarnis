@@ -61,7 +61,7 @@ internal object HistoryCompactor {
                     event(e, cfg)
                 },
                 retryReason = { it },
-                emitEvent = { progress("Retrying summary · attempt ${it.attempt}") },
+                emitEvent = { progress("Retrying summary · attempt ${it.attempt}/${RetryPolicy.MAX_RETRIES}") },
                 stallTimeoutMs = if (managedFallback) maxOf(stallTimeoutMs, 610_000) else stallTimeoutMs,
                 allowRetries = !managedFallback,
             )
