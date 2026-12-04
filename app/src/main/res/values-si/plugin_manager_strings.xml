@@ -81,6 +81,8 @@
     <string name="pm_show_less">අඩුවෙන් පෙන්වන්න</string>
     <string name="pm_install_title">ප්ලගිනය ස්ථාපනය කරන්න</string>
     <string name="pm_install_named">%1$s ස්ථාපනය කරන්න</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">ස්ථාපනය වෙමින්…</string>
     <string name="pm_discover_loading">ප්ලගින සොයමින්…</string>
     <string name="pm_discover_loading_hint">වෙළඳපොල සහ ප්‍රජා මූලාශ්‍ර පූරණය වෙමින්.</string>

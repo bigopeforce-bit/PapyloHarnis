@@ -81,6 +81,8 @@
     <string name="pm_show_less">收起</string>
     <string name="pm_install_title">安装插件</string>
     <string name="pm_install_named">安装 %1$s</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">正在安装…</string>
     <string name="pm_discover_loading">正在查找插件…</string>
     <string name="pm_discover_loading_hint">正在加载插件市场和社区来源。</string>

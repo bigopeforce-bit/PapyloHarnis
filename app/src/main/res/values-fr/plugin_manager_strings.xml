@@ -81,6 +81,8 @@
     <string name="pm_show_less">"Afficher moins"</string>
     <string name="pm_install_title">"Installer le plugin"</string>
     <string name="pm_install_named">"Installer %1$s"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"Installation…"</string>
     <string name="pm_discover_loading">"Recherche de plugins…"</string>
     <string name="pm_discover_loading_hint">"Chargement des places de marché et des sources communautaires."</string>

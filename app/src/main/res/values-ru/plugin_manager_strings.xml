@@ -81,6 +81,8 @@
     <string name="pm_show_less">Свернуть</string>
     <string name="pm_install_title">Установить плагин</string>
     <string name="pm_install_named">Установить %1$s</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">Установка…</string>
     <string name="pm_discover_loading">Поиск плагинов…</string>
     <string name="pm_discover_loading_hint">Загрузка магазинов и источников сообщества.</string>

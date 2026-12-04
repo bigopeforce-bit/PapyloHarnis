@@ -81,6 +81,8 @@
     <string name="pm_show_less">"Hiển thị ít hơn"</string>
     <string name="pm_install_title">"Cài đặt plugin"</string>
     <string name="pm_install_named">"Cài đặt %1$s"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"Đang cài đặt…"</string>
     <string name="pm_discover_loading">"Đang tìm plugin…"</string>
     <string name="pm_discover_loading_hint">"Đang tải chợ ứng dụng và nguồn cộng đồng."</string>

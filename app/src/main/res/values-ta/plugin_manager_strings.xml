@@ -81,6 +81,8 @@
     <string name="pm_show_less">"குறைவாகக் காட்டு"</string>
     <string name="pm_install_title">"செருகுநிரலை நிறுவு"</string>
     <string name="pm_install_named">"%1$s ஐ நிறுவு"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"நிறுவுகிறது…"</string>
     <string name="pm_discover_loading">"செருகுநிரல்களைத் தேடுகிறது…"</string>
     <string name="pm_discover_loading_hint">"மார்க்கெட்பிளேஸ்களும் சமூக ஆதாரங்களும் ஏற்றப்படுகின்றன."</string>

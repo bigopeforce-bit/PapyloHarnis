@@ -81,6 +81,8 @@
     <string name="pm_show_less">表示を減らす</string>
     <string name="pm_install_title">プラグインをインストール</string>
     <string name="pm_install_named">%1$s をインストール</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">インストール中…</string>
     <string name="pm_discover_loading">プラグインを探しています…</string>
     <string name="pm_discover_loading_hint">マーケットプレイスとコミュニティソースを読み込み中。</string>

@@ -81,6 +81,8 @@
     <string name="pm_show_less">"收起"</string>
     <string name="pm_install_title">"安裝外掛"</string>
     <string name="pm_install_named">"安裝 %1$s"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"正在安裝…"</string>
     <string name="pm_discover_loading">"正在尋找外掛…"</string>
     <string name="pm_discover_loading_hint">"正在載入外掛市集與社群來源。"</string>

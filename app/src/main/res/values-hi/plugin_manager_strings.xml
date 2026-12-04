@@ -81,6 +81,8 @@
     <string name="pm_show_less">"कम दिखाओ"</string>
     <string name="pm_install_title">"प्लगइन इंस्टॉल करें"</string>
     <string name="pm_install_named">"%1$s इंस्टॉल करें"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"इंस्टॉल हो रहा है…"</string>
     <string name="pm_discover_loading">"प्लगइन खोजे जा रहे हैं…"</string>
     <string name="pm_discover_loading_hint">"मार्केटप्लेस और समुदाय स्रोत लोड हो रहे हैं।"</string>

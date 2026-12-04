@@ -81,6 +81,8 @@
     <string name="pm_show_less">"간략히 보기"</string>
     <string name="pm_install_title">"플러그인 설치"</string>
     <string name="pm_install_named">"%1$s 설치"</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">"설치 중…"</string>
     <string name="pm_discover_loading">"플러그인을 찾는 중…"</string>
     <string name="pm_discover_loading_hint">"마켓플레이스와 커뮤니티 소스를 불러오는 중입니다."</string>

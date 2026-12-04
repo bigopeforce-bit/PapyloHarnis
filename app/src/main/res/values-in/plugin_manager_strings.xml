@@ -81,6 +81,8 @@
     <string name="pm_show_less">Tampilkan lebih sedikit</string>
     <string name="pm_install_title">Instal plugin</string>
     <string name="pm_install_named">Instal %1$s</string>
+    <string name="pm_install_all">Install all</string>
+    <string name="pm_install_all_count">Install all (%1$d)</string>
     <string name="pm_installing">Menginstal…</string>
     <string name="pm_discover_loading">Mencari plugin…</string>
     <string name="pm_discover_loading_hint">Memuat marketplace dan sumber komunitas.</string>
