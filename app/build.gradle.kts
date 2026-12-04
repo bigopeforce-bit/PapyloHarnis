@@ -93,14 +93,35 @@ android {
             }
             storeFile = stableDebugKey
         }
+        create("release") {
+            val lp = Properties().apply {
+                rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+            }
+            val store = lp.getProperty("RELEASE_STORE_FILE", "")
+            val storePass = lp.getProperty("RELEASE_STORE_PASSWORD", "")
+            val alias = lp.getProperty("RELEASE_KEY_ALIAS", "")
+            val keyPass = lp.getProperty("RELEASE_KEY_PASSWORD", "")
+            val releaseKey = rootProject.file(store)
+            if (store.isNotBlank() && releaseKey.exists() && storePass.isNotBlank() && alias.isNotBlank()) {
+                storeFile = releaseKey
+                storePassword = storePass
+                keyAlias = alias
+                keyPassword = keyPass
+            } else {
+                val stableDebugKey = rootProject.file("signing-keys/debug.keystore")
+                storeFile = stableDebugKey
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {
         release {
-            // Local alpha distribution: signed with the debug keystore so the
-            // APK installs without a release keystore. Swap to a dedicated
-            // signing config before any public/Play distribution.
-            signingConfig = signingConfigs.getByName("debug")
+            // Uses release signing when local.properties provides a release keystore;
+            // falls back to debug signing for local alpha builds.
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
