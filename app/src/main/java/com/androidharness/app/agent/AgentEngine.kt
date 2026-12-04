@@ -772,6 +772,18 @@ class AgentEngine(
 
             when {
                 failure != null -> {
+                    if (calls.isNotEmpty()) {
+                        for (call in calls) {
+                            val msg = "Tool not executed: upstream request failed before this tool ran (${failure!!.take(160)})."
+                            val toolResult = ToolResult(false, msg)
+                            working += ChatMessage(
+                                role = Role.TOOL, text = toolResult.output, toolCallId = call.id, toolName = call.name, isError = true,
+                            ).withImagesResolved()
+                            emit(AgentEvent.ToolMessageCommitted(ChatMessage(
+                                role = Role.TOOL, text = toolResult.output, toolCallId = call.id, toolName = call.name, isError = true,
+                            )))
+                        }
+                    }
                     emit(AgentEvent.Error(failure!!, recoverable = recoverableFailure))
                     break
                 }
