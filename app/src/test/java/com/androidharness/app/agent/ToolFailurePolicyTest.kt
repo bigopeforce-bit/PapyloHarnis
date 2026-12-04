@@ -49,6 +49,8 @@ class ToolFailurePolicyTest {
         assertTrue(web.contains("URL/query/network"))
         val search = toolRecoveryHint("web_search", "rate limit exceeded")
         assertTrue(search.contains("narrower query"))
+        val webAuth = toolRecoveryHint("web_search", "HTTP 401 unauthorized: API key is missing")
+        assertTrue(webAuth.contains("Web search/provider settings"))
         assertEquals("", toolRecoveryHint("shell", "exit code: 1"))
     }
 }
