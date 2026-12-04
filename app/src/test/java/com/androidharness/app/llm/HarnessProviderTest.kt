@@ -16,6 +16,13 @@ class HarnessProviderTest {
         assertEquals(HarnessProvider.DEFAULT_MODEL, HarnessProvider.sanitize(null))
     }
 
+    @Test fun bestBuddyFallbackModelsAreRecognized() {
+        assertTrue(HarnessProvider.isPooled("opencode/big-pickle"))
+        assertEquals("opencode/big-pickle", HarnessProvider.sanitize("opencode/big-pickle"))
+        assertEquals(HarnessProvider.BASE_URL, HarnessProvider.pool["opencode/big-pickle"]?.baseUrl)
+        assertTrue(HarnessProvider.pool["opencode/big-pickle"]?.note.orEmpty().contains("OpenCode fallback"))
+    }
+
     @Test fun pooledPickSurvives() {
         assertEquals("kilo-auto/free", HarnessProvider.sanitize("kilo-auto/free"))
         assertEquals("openai-fast", HarnessProvider.sanitize("openai-fast"))

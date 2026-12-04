@@ -35,14 +35,18 @@ object HarnessProvider {
     data class Pool(val baseUrl: String, val note: String)
 
     private val pollinations = ModelEntry("openai-fast", note = "Pollinations · ~4 req/min per IP")
-    val fallbackModels = listOf(ModelEntry(DEFAULT_MODEL, note = KILO_NOTE), pollinations)
+    private val bestBuddyFallbacks = BestBuddyModelFallbacks.entries()
+    val fallbackModels = listOf(ModelEntry(DEFAULT_MODEL, note = KILO_NOTE), pollinations) + bestBuddyFallbacks
     @Volatile private var availableModels = fallbackModels
     @Volatile var customModelIds: Set<String> = emptySet()
 
     val pooledModels: List<ModelEntry> get() = availableModels
     val pool: Map<String, Pool> get() = availableModels.associate { entry ->
-        entry.id to if (entry.id == pollinations.id) Pool("https://text.pollinations.ai/openai", pollinations.note!!)
-        else Pool(KILO_BASE_URL, KILO_NOTE)
+        entry.id to when {
+            entry.id == pollinations.id -> Pool("https://text.pollinations.ai/openai", pollinations.note!!)
+            entry.id.startsWith("opencode/") -> Pool(BASE_URL, entry.note ?: "OpenCode fallback")
+            else -> Pool(KILO_BASE_URL, KILO_NOTE)
+        }
     }
 
     fun restoreModels(entries: List<ModelEntry>) { availableModels = entries.toList() }
@@ -80,8 +84,10 @@ object HarnessProvider {
     }
 
     fun models(entries: List<ModelEntry>): List<ModelEntry> =
-        (entries.filterNot { it.id == pollinations.id }.map { it.copy(note = KILO_NOTE) } + pollinations)
-            .distinctBy { it.id }
+        (entries.filterNot { it.id == pollinations.id }.map {
+            if (it.id.startsWith("opencode/")) it.copy(note = it.note ?: "OpenCode fallback")
+            else it.copy(note = KILO_NOTE)
+        } + pollinations).distinctBy { it.id }
 
     /**
      * The Zen relay serves one catalog behind three wires. Where Hermes pins

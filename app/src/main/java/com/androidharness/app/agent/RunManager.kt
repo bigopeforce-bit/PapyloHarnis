@@ -1011,7 +1011,7 @@ class RunManager(
                     sessions.addMessage(sessionId, ChatMessage(role = Role.SYSTEM, text = event.message, isError = true))
                 }
                 val shown = if (event.recoverable) "Recoverable issue: ${event.message}" else event.message
-                live.update { it.copy(error = shown, compactionNote = null, codeDrafts = emptyMap()) }
+                live.update { it.copy(error = shown, compactionNote = null, retryStatus = null, codeDrafts = emptyMap()) }
             }
 
             is AgentEvent.SubagentStep -> live.update { st ->
@@ -1024,7 +1024,7 @@ class RunManager(
             is AgentEvent.Finished -> event.reason?.let { reason ->
                 // Abnormal end (no visible answer), show why instead of
                 // ending the run silently.
-                live.update { it.copy(error = reason) }
+                live.update { it.copy(error = reason, retryStatus = null, compactionNote = null) }
             }
         }
         actionText(live.value)?.let { RuntimeNotifier.update(it) }
