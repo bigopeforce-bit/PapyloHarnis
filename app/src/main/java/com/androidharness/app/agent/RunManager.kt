@@ -710,6 +710,7 @@ class RunManager(
                         pendingEnvironment = null,
                         currentToolAction = null,
                         subagentSteps = emptyMap(),
+                        compactionNote = null,
                         retryStatus = null,
                         queuedMessage = null,
                         pendingPlan = pendingPlan,
@@ -1001,7 +1002,9 @@ class RunManager(
             is AgentEvent.Compacted -> {
                 val snapshot = compactionSnapshots.remove(sessionId)
                 if (snapshot == null) {
-                    live.update { it.copy(compactionNote = null, error = "Compaction finished but its snapshot was missing. History was kept; retry /compact if needed.") }
+                    val msg = "Compaction finished but its snapshot was missing. History was kept; retry /compact if needed."
+                    sessions.addMessage(sessionId, ChatMessage(role = Role.SYSTEM, text = msg, isError = true))
+                    live.update { it.copy(compactionNote = null, error = msg) }
                 } else {
                     try {
                         val before = sessions.commitCompaction(sessionId, event.summary, snapshot, event.retainedMessageCount)
@@ -1010,7 +1013,9 @@ class RunManager(
                     } catch (ce: CancellationException) {
                         throw ce
                     } catch (e: Exception) {
-                        live.update { it.copy(compactionNote = null, error = "Compaction could not be applied: ${e.message}. History was kept; retry /compact if needed.") }
+                        val msg = "Compaction could not be applied: ${e.message}. History was kept; retry /compact if needed."
+                        sessions.addMessage(sessionId, ChatMessage(role = Role.SYSTEM, text = msg, isError = true))
+                        live.update { it.copy(compactionNote = null, error = msg) }
                     }
                 }
             }
