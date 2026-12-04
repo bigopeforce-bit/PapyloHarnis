@@ -176,8 +176,27 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
     LaunchedEffect(busy, prepared, installer, choices, installQueue, preparingInput) {
         if (busy || prepared != null || installer != null || choices != null || preparingInput) return@LaunchedEffect
         val next = installQueue.firstOrNull() ?: return@LaunchedEffect
-        manager.discoverInstallQueue.value = installQueue.drop(1)
-        prepare(next)
+        // Install-all: install each discover plugin globally without a scope prompt.
+        val captured = fs
+        reviewWorkspace = captured
+        reviewLabel = project?.name ?: captured?.displayPath.orEmpty()
+        busy = true; error = null
+        preparingOrigin = next; preparingInput = false
+        operation = scope.launch {
+            var dropHead = false
+            try {
+                val candidate = manager.prepare(next) { progress = it }
+                val (_, runtimeProblem) = manager.install(candidate, "global", "Global") { progress = it }
+                notice = container.appContext.getString(R.string.pm_installed_notice, candidate.contents.name) +
+                    (runtimeProblem?.let { "\n\n" + container.appContext.getString(R.string.pm_runtime_problem, it) }.orEmpty())
+                dropHead = true
+            } catch (e: CancellationException) { throw e } // keep head so it resumes when user returns
+            catch (e: Exception) { error = e.message ?: failed; dropHead = true }
+            finally {
+                if (dropHead) manager.discoverInstallQueue.value = manager.discoverInstallQueue.value.drop(1)
+                busy = false; progress = null; operation = null; preparingOrigin = null; preparingInput = false
+            }
+        }
     }
     fun retain(uri: Uri) { runCatching { container.appContext.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
     val archivePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
