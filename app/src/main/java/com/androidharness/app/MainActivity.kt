@@ -92,20 +92,31 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val settings by container.settings.settings
                 .collectAsStateWithLifecycle(initialValue = null)
-            val currentSettings = settings ?: return@setContent
+            var bootDone by remember { mutableStateOf(false) }
+            LaunchedEffect(settings) {
+                if (settings != null) {
+                    kotlinx.coroutines.delay(1400)
+                    bootDone = true
+                }
+            }
+            val currentSettings = settings
 
             HarnessTheme(
-                themeMode = currentSettings.themeMode,
-                dynamicColor = currentSettings.dynamicColor,
-                progressBarStyle = currentSettings.progressBarStyle,
-                colorPalette = currentSettings.colorPalette,
-                customPalette = currentSettings.customPalettes.firstOrNull { it.id == currentSettings.activeCustomPaletteId }
-                    .takeUnless { currentSettings.dynamicColor || currentSettings.harnessCanvas.adaptColors },
-                canvasSeed = currentSettings.harnessCanvas.takeIf { it.adaptColors && com.androidharness.app.data.HarnessCanvasStore.image(this, it.imageId) != null }?.seed,
-                glassEnabled = currentSettings.harnessGlassEnabled,
-                liquidGlass = currentSettings.harnessLiquidGlass,
-                glassTransparency = currentSettings.harnessGlassTransparency,
+                themeMode = currentSettings?.themeMode ?: com.androidharness.app.data.ThemeMode.SYSTEM,
+                dynamicColor = currentSettings?.dynamicColor ?: true,
+                progressBarStyle = currentSettings?.progressBarStyle ?: com.androidharness.app.data.ProgressBarStyle.WAVE,
+                colorPalette = currentSettings?.colorPalette ?: com.androidharness.app.data.ColorPalette.BLUE,
+                customPalette = currentSettings?.customPalettes?.firstOrNull { it.id == currentSettings.activeCustomPaletteId }
+                    ?.takeUnless { currentSettings.dynamicColor || currentSettings.harnessCanvas.adaptColors },
+                canvasSeed = currentSettings?.harnessCanvas?.takeIf { it.adaptColors && com.androidharness.app.data.HarnessCanvasStore.image(this, it.imageId) != null }?.seed,
+                glassEnabled = currentSettings?.harnessGlassEnabled ?: false,
+                liquidGlass = currentSettings?.harnessLiquidGlass ?: false,
+                glassTransparency = currentSettings?.harnessGlassTransparency ?: 0.35f,
             ) {
+                if (currentSettings == null || !bootDone) {
+                    com.androidharness.app.ui.BootScreen(appName = getString(R.string.app_name))
+                    return@HarnessTheme
+                }
                 // Biometric lock prompt on start / when enabled.
                 LaunchedEffect(currentSettings.biometricLockEnabled) {
                     if (!currentSettings.biometricLockEnabled) {
