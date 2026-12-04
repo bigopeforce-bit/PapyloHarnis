@@ -27,6 +27,9 @@ jobs:
           test -n "$ndk_version"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_version" "cmake;3.22.1"
 
+      - name: Install Vulkan shader compiler
+        run: sudo apt-get update && sudo apt-get install -y glslc
+
       - name: Build release APK
         run: ./gradlew :app:assembleRelease --no-daemon
 
