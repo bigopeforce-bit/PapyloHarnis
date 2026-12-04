@@ -19,7 +19,7 @@ internal fun immutableToolFailureHint(result: ToolResult): String? {
 internal fun toolRecoveryHint(toolName: String, output: String): String {
     val text = output.lowercase()
     return when {
-        toolName.startsWith("device_") && ("timed out" in text || "could not be verified" in text) ->
+        toolName.startsWith("device_") && ("timed out" in text || "timeout" in text || "could not be verified" in text) ->
             "\n\n[Recovery] Check current state with device_screen before retrying. Do not claim the action succeeded."
         toolName.startsWith("device_") && ("permission" in text || "privileged shell" in text || "accessibility" in text) ->
             "\n\n[Recovery] Report the missing backend plainly; ask the user to enable Accessibility/Shizuku/Wireless ADB/root in Settings if needed."

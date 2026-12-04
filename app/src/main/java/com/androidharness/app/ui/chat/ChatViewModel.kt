@@ -802,8 +802,8 @@ class ChatViewModel(
             }
             else -> c.appContext.getString(R.string.ui_installing_linux_environment_notice5)
         }
-        retryStatus != null -> retryStatus
         compactionNote != null -> compactionNote
+        retryStatus != null -> retryStatus
         runningCalls.isNotEmpty() -> currentToolAction ?: describeToolCall(runningCalls.last())
         codeDrafts.values.any { it.stage == com.androidharness.app.agent.CodeDraftStage.GENERATING } -> c.appContext.getString(R.string.ui_generating_code)
         streamingThinking != null && streamingText.isNullOrEmpty() -> "Thinking…"
