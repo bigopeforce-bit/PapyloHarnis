@@ -894,14 +894,15 @@ class AgentEngine(
                 if (!toolMessagesCommitted) {
                     withContext(kotlinx.coroutines.NonCancellable) {
                         for (call in calls) {
-                            if (results[call.id] == null) {
-                                val result = ToolResult(false, "Tool did not complete: run was interrupted before a result was produced.")
-                                val msg = toolMessage(call, result)
+                            val existing = results[call.id]
+                            val result = existing ?: ToolResult(false, "Tool did not complete: run was interrupted before a result was produced.")
+                            val msg = toolMessage(call, result)
+                            if (existing == null) {
                                 results[call.id] = result
-                                working += msg.withImagesResolved()
                                 emit(AgentEvent.ToolMessageCommitted(msg))
-                                emit(AgentEvent.ToolFinished(call.id, result))
                             }
+                            working += msg.withImagesResolved()
+                            emit(AgentEvent.ToolFinished(call.id, result))
                         }
                     }
                 }
