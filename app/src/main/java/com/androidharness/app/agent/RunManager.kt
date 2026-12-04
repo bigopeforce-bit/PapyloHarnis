@@ -1010,7 +1010,7 @@ class RunManager(
                 if (compactionSnapshots.remove(sessionId) != null) {
                     sessions.addMessage(sessionId, ChatMessage(role = Role.SYSTEM, text = event.message, isError = true))
                 }
-                val shown = if (event.recoverable) "Recovered issue: ${event.message}" else event.message
+                val shown = if (event.recoverable) "Recoverable issue: ${event.message}" else event.message
                 live.update { it.copy(error = shown, compactionNote = null, codeDrafts = emptyMap()) }
             }
 
