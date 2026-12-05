@@ -1369,6 +1369,14 @@ private fun ChatScreenContent(
             android.content.pm.PackageManager.PERMISSION_GRANTED) viewModel.openLive()
         else livePermissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
     }
+    LaunchedEffect(viewModel.container.pendingJarvisStart, startLive) {
+        viewModel.container.pendingJarvisStart.collect { pending ->
+            if (pending) {
+                viewModel.container.pendingJarvisStart.value = false
+                startLive?.invoke()
+            }
+        }
+    }
     var pendingLockedRecord by remember { mutableStateOf(false) }
     val audioPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
