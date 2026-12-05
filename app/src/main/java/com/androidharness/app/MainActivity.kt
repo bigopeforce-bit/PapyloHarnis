@@ -87,6 +87,7 @@ class MainActivity : AppCompatActivity() {
         // MCP OAuth redirect when this activity is freshly created for it.
         handleSessionIntent(intent)
         handleMcpOAuth(intent)
+        handleJarvisIntent(intent)
         if (savedInstanceState == null) handleShareIntent(intent)
 
         setContent {
@@ -289,6 +290,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         handleSessionIntent(intent)
         handleMcpOAuth(intent)
+        handleJarvisIntent(intent)
         handleShareIntent(intent)
     }
 
@@ -327,6 +329,12 @@ class MainActivity : AppCompatActivity() {
             com.androidharness.app.data.PendingShare.fromIntent(intent)?.let { container.pendingShare.value = it }
         } catch (_: Exception) {
             android.widget.Toast.makeText(this, R.string.chat_share_failed, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun handleJarvisIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(com.androidharness.app.jarvis.JarvisTileService.EXTRA_START_JARVIS, false) == true) {
+            container.pendingJarvisStart.value = true
         }
     }
 }

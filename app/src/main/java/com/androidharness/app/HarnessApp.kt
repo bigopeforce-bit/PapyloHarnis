@@ -81,6 +81,9 @@ class AppContainer(val appContext: Context) {
     /** In-app nav channel: a screen asking Settings to scroll to a section. */
     val pendingSettingsScroll = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
+    /** Quick Settings tile / shortcut asked to start Jarvis (Live Mode). */
+    val pendingJarvisStart = kotlinx.coroutines.flow.MutableStateFlow(false)
+
     val keys = KeyStoreManager(appContext)
     init { com.androidharness.app.llm.ProviderNetwork.settings = keys::providerProxy }
     val settings = SettingsRepository(appContext)
