@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">Live Mode</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">Experimental</string>
-    <string name="live_start">Start Live Mode</string>
-    <string name="live_end">End Live Mode</string>
+    <string name="live_start">Start Jarvis</string>
+    <string name="live_end">End Jarvis</string>
     <string name="live_pause">Pause listening</string>
     <string name="live_resume">Resume listening</string>
     <string name="live_interrupt">Stop and listen</string>
@@ -45,7 +45,7 @@
     </plurals>
 
     <string name="settings_page_live_desc">Hands-free voice planning on a fast model</string>
-    <string name="live_settings_enable">Live Mode</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">Talk through ideas without tapping send. Replies are read aloud and the whole conversation is saved to the chat, so the agent can act on it later.</string>
     <string name="live_settings_experimental_note">This is an early version. Expect rough edges with noisy rooms, long pauses and some speech engines. Start it from the button on an empty message box, or from the + menu while a task runs.</string>
     <string name="live_settings_model">Live Mode model</string>
