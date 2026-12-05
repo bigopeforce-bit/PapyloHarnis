@@ -118,6 +118,7 @@ class ToolRegistry(private val tools: List<Tool>) {
                 ReadLogcatTool(shizuku, router = shellRouter),
                 PkgInstallTool(linuxEnv),
                 AndroidSdkInstallTool(linuxEnv),
+                JarvisGuideTool(),
                 PkgSearchTool(linuxEnv),
                 PkgListTool(linuxEnv),
                 BgListTool(bgStore),
