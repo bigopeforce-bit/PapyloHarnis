@@ -62,4 +62,8 @@
     <string name="live_engine_system">"시스템 인식기"</string>
     <string name="live_engine_groq">"Groq Whisper"</string>
     <string name="live_settings_open_voice">"음성 설정"</string>
+    <string name="live_settings_listen_after">Listen after reply</string>
+    <string name="live_settings_listen_after_desc">After Jarvis speaks, listen again for your next message instead of pausing.</string>
+    <string name="live_settings_speak_progress">Speak progress</string>
+    <string name="live_settings_speak_progress_desc">Say short status updates while Jarvis is working.</string>
 </resources>

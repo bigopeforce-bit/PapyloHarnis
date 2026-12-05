@@ -238,6 +238,34 @@ private fun LiveVoicePanel(
                     Switch(checked = live.speakReplies, onCheckedChange = null)
                 }
             }
+            SettingsAnchor(R.string.live_settings_listen_after) {
+                Row(
+                    Modifier.fillMaxWidth().toggleable(live.listenAfterReply, role = Role.Switch) { on -> update { it.copy(listenAfterReply = on) } },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.live_settings_listen_after), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.live_settings_listen_after_desc), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = live.listenAfterReply, onCheckedChange = null)
+                }
+            }
+            SettingsAnchor(R.string.live_settings_speak_progress) {
+                Row(
+                    Modifier.fillMaxWidth().toggleable(live.speakProgress, role = Role.Switch) { on -> update { it.copy(speakProgress = on) } },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.live_settings_speak_progress), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.live_settings_speak_progress_desc), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = live.speakProgress, onCheckedChange = null)
+                }
+            }
             SettingsAnchor(R.string.live_settings_silence) {
                 val label = stringResource(R.string.live_settings_silence)
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
