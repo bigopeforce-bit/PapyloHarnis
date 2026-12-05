@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"Live Mode"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"Pang-eksperimento"</string>
-    <string name="live_start">"Simulan ang Live Mode"</string>
-    <string name="live_end">"Tapusin ang Live Mode"</string>
+    <string name="live_start">"Simulan ang Jarvis"</string>
+    <string name="live_end">"Tapusin ang Jarvis"</string>
     <string name="live_pause">"Ihinto ang pakikinig"</string>
     <string name="live_resume">"Ipagpatuloy ang pakikinig"</string>
     <string name="live_interrupt">"Huminto at makinig"</string>
@@ -39,7 +39,7 @@
         <item quantity="other">"%1$d palitan"</item>
     </plurals>
     <string name="settings_page_live_desc">"Hands-free na pagpaplano ng boses sa isang mabilis na modelo"</string>
-    <string name="live_settings_enable">"Live Mode"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"Pag-usapan ang mga ideya nang hindi tina-tap ang ipadala. Ang mga tugon ay binabasa nang malakas at ang buong pag-uusap ay nai-save sa chat, upang ang ahente ay maaaring kumilos dito sa ibang pagkakataon."</string>
     <string name="live_settings_experimental_note">"Ito ay isang maagang bersyon. Asahan ang mga magaspang na gilid na may maingay na silid, mahabang pag-pause at ilang speech engine. Simulan ito mula sa button sa isang walang laman na kahon ng mensahe, o mula sa + menu habang tumatakbo ang isang gawain."</string>
     <string name="live_settings_model">"Modelo ng Live Mode"</string>

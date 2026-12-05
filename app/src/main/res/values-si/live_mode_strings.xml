@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">සජීවී ප්‍රකාරය</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">අත්හදා බැලීමකි</string>
     <string name="live_start">සජීවී ප්‍රකාරය අරඹන්න</string>
     <string name="live_end">සජීවී ප්‍රකාරය අවසන් කරන්න</string>
@@ -39,7 +39,7 @@
         <item quantity="other">%1$d හුවමාරු</item>
     </plurals>
     <string name="settings_page_live_desc">වේගවත් ආකෘතියක් සමඟ අත් නොවැද්දෙන කථන සැලසුම්කරණය</string>
-    <string name="live_settings_enable">සජීවී ප්‍රකාරය</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">යැවීමට තට්ටු නොකර අදහස් ශබ්දයෙන් සිතන්න. පිළිතුරු ශබ්දයෙන් කියවන අතර සමස්ත සංවාදය චැටයට සුරකින බැවින් නියෝජිතයාට පසුව ක්‍රියා කළ හැක.</string>
     <string name="live_settings_experimental_note">මෙය මුල් අනුවාදයකි. ශබ්ද සහිත කාමර, දිගු විරාම සහ සමහර කථන එන්ජින් සමඟ අක්‍රමිකතා බලාපොරොත්තු වන්න. හිස් පණිවිඩ කොටුවේ බොත්තමෙන් හෝ කාර්යයක් ධාවනය වන විට + මෙනුවෙන් අරඹන්න.</string>
     <string name="live_settings_model">සජීවී ප්‍රකාර ආකෘතිය</string>

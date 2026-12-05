@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"Chế độ trực tiếp"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"Thực nghiệm"</string>
     <string name="live_start">"Bắt đầu Chế độ trực tiếp"</string>
     <string name="live_end">"Kết thúc chế độ trực tiếp"</string>
@@ -38,7 +38,7 @@
         <item quantity="other">"Trao đổi %1$d"</item>
     </plurals>
     <string name="settings_page_live_desc">"Lập kế hoạch bằng giọng nói rảnh tay trên mô hình nhanh"</string>
-    <string name="live_settings_enable">"Chế độ trực tiếp"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"Thảo luận các ý tưởng mà không cần nhấn vào gửi. Các câu trả lời được đọc to và toàn bộ cuộc trò chuyện được lưu vào chat, do đó trợ lý có thể act trên đó sau."</string>
     <string name="live_settings_experimental_note">"Đây là phiên bản đầu tiên. Mong đợi những góc cạnh thô ráp với những căn phòng ồn ào, những khoảng dừng dài và một số động cơ lời nói. Bắt đầu nó từ nút trên hộp thông báo trống hoặc từ menu + trong khi tác vụ chạy."</string>
     <string name="live_settings_model">"Mô hình Chế độ Trực tiếp"</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">Живой режим</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">Экспериментально</string>
     <string name="live_start">Запустить живой режим</string>
     <string name="live_end">Завершить живой режим</string>
@@ -41,7 +41,7 @@
         <item quantity="other">%1$d обмена репликами</item>
     </plurals>
     <string name="settings_page_live_desc">Голосовое планирование без рук на быстрой модели</string>
-    <string name="live_settings_enable">Живой режим</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">Обдумывайте идеи вслух, не нажимая отправку. Ответы читаются вслух, а весь разговор сохраняется в чате, чтобы агент мог действовать позже.</string>
     <string name="live_settings_experimental_note">Это ранняя версия. Ожидайте шероховатостей в шумных комнатах, при долгих паузах и с некоторыми движками речи. Запускайте кнопкой в пустом поле сообщения или из меню + во время задачи.</string>
     <string name="live_settings_model">Модель живого режима</string>

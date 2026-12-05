@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"লাইভ মোড"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"পরীক্ষামূলক"</string>
     <string name="live_start">"লাইভ মোড শুরু করুন"</string>
     <string name="live_end">"লাইভ মোড শেষ করুন"</string>
@@ -39,7 +39,7 @@
         <item quantity="other">"%1$d বিনিময়"</item>
     </plurals>
     <string name="settings_page_live_desc">"একটি দ্রুত মডেলে হ্যান্ডস-ফ্রি ভয়েস পরিকল্পনা"</string>
-    <string name="live_settings_enable">"লাইভ মোড"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"সেন্ডে ট্যাপ না করে ধারণার মাধ্যমে কথা বলুন। উত্তরগুলি উচ্চস্বরে পড়া হয় এবং পুরো কথোপকথনটি চ্যাটে সংরক্ষণ করা হয়, তাই এজেন্ট পরে এটিতে কাজ করতে পারে।"</string>
     <string name="live_settings_experimental_note">"এটি একটি প্রাথমিক সংস্করণ। কোলাহলপূর্ণ কক্ষ, দীর্ঘ বিরতি এবং কিছু স্পিচ ইঞ্জিন সহ রুক্ষ প্রান্ত আশা করুন। একটি খালি বার্তা বাক্সের বোতাম থেকে বা একটি টাস্ক চলাকালীন + মেনু থেকে এটি শুরু করুন।"</string>
     <string name="live_settings_model">"লাইভ মোড মডেল"</string>

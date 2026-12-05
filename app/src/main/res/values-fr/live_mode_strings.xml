@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"Mode direct"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"Expérimental"</string>
     <string name="live_start">"Démarrer le mode direct"</string>
     <string name="live_end">"Terminer le mode direct"</string>
@@ -40,7 +40,7 @@
         <item quantity="many">"%1$d de la plateforme d\'échange"</item>
     </plurals>
     <string name="settings_page_live_desc">"Planification vocale mains libres sur un modèle rapide"</string>
-    <string name="live_settings_enable">"Mode direct"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"Discutez de vos idées sans appuyer sur Envoyer. Les réponses sont lues à haute voix et l\'intégralité de la conversation est enregistrée dans le chat, afin que l\'agent puisse y donner suite plus tard."</string>
     <string name="live_settings_experimental_note">"Il s\'agit d\'une première version. Attendez-vous à des aspérités avec des salles bruyantes, de longues pauses et quelques moteurs de parole. Démarrez-le à partir du bouton sur une boîte de message vide ou à partir du menu + pendant l\'exécution d\'une tâche."</string>
     <string name="live_settings_model">"Modèle en mode direct"</string>

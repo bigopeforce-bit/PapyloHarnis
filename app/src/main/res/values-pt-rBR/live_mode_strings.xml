@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">Modo ao vivo</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">Experimental</string>
     <string name="live_start">Iniciar o modo ao vivo</string>
     <string name="live_end">Encerrar o modo ao vivo</string>
@@ -39,7 +39,7 @@
         <item quantity="other">%1$d trocas</item>
     </plurals>
     <string name="settings_page_live_desc">Planejamento por voz mãos livres com um modelo rápido</string>
-    <string name="live_settings_enable">Modo ao vivo</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">Pense em voz alta sem tocar em enviar. As respostas são lidas em voz alta e toda a conversa fica salva no chat, para o agente agir depois.</string>
     <string name="live_settings_experimental_note">É uma versão inicial. Espere aspereza em ambientes barulhentos, pausas longas e alguns motores de voz. Inicie pelo botão na caixa de mensagem vazia ou pelo menu + enquanto uma tarefa roda.</string>
     <string name="live_settings_model">Modelo do modo ao vivo</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">实时模式</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">实验性</string>
     <string name="live_start">启动实时模式</string>
     <string name="live_end">结束实时模式</string>
@@ -39,7 +39,7 @@
         <item quantity="other">%1$d 轮对话</item>
     </plurals>
     <string name="settings_page_live_desc">在快速模型上进行免手持语音规划</string>
-    <string name="live_settings_enable">实时模式</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">不用点发送也能把想法说出来。回答会朗读出来，整段对话会保存到聊天，方便智能体之后执行。</string>
     <string name="live_settings_experimental_note">这是早期版本。嘈杂环境、长时间停顿和部分语音引擎可能出现问题。请从空消息框上的按钮，或任务运行时的 + 菜单启动。</string>
     <string name="live_settings_model">实时模式模型</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">ライブモード</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">試験的</string>
     <string name="live_start">ライブモードを開始</string>
     <string name="live_end">ライブモードを終了</string>
@@ -38,7 +38,7 @@
         <item quantity="other">%1$d 件のやり取り</item>
     </plurals>
     <string name="settings_page_live_desc">高速モデルによるハンズフリーの音声プランニング</string>
-    <string name="live_settings_enable">ライブモード</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">送信をタップせずにアイデアを声に出して考えられます。返答は読み上げられ、会話全体がチャットに保存されるので、後からエージェントが実行できます。</string>
     <string name="live_settings_experimental_note">初期バージョンです。騒がしい部屋、長い沈黙、一部の音声エンジンでは粗さが残ります。空のメッセージ欄のボタン、またはタスク実行中の + メニューから開始してください。</string>
     <string name="live_settings_model">ライブモードのモデル</string>

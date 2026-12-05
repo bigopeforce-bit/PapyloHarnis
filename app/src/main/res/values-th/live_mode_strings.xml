@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"โหมดสนทนาสด"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"ฟีเจอร์ทดลอง"</string>
     <string name="live_start">"เริ่มโหมดสนทนาสด"</string>
     <string name="live_end">"สิ้นสุดโหมดสนทนาสด"</string>
@@ -38,7 +38,7 @@
         <item quantity="other">"การแลกเปลี่ยน %1$d"</item>
     </plurals>
     <string name="settings_page_live_desc">"วางแผนด้วยเสียงแบบไม่ต้องใช้มือ ผ่านโมเดลที่ตอบสนองรวดเร็ว"</string>
-    <string name="live_settings_enable">"โหมดสนทนาสด"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"พูดคุยผ่านแนวคิดต่างๆ โดยไม่ต้องแตะส่ง ระบบจะอ่านออกเสียงการตอบกลับและการสนทนาทั้งหมดจะถูกบันทึกไว้ในการแชท เพื่อให้เจ้าหน้าที่ดำเนินการได้ในภายหลัง"</string>
     <string name="live_settings_experimental_note">"นี่เป็นรุ่นแรก คาดว่าจะมีขอบหยาบกับห้องที่มีเสียงดัง การหยุดยาว และกลไกเสียงพูดบางอย่าง เริ่มจากปุ่มบนกล่องข้อความว่าง หรือจากเมนู + ขณะที่งานรันอยู่"</string>
     <string name="live_settings_model">"รุ่นโหมดสนทนาสด"</string>

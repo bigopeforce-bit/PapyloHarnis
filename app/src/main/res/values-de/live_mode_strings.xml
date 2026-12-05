@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">Live-Modus</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">Experimentell</string>
     <string name="live_start">Live-Modus starten</string>
     <string name="live_end">Live-Modus beenden</string>
@@ -39,7 +39,7 @@
         <item quantity="other">%1$d Wortwechsel</item>
     </plurals>
     <string name="settings_page_live_desc">Freihändige Sprachplanung auf einem schnellen Modell</string>
-    <string name="live_settings_enable">Live-Modus</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">Denken Sie Ideen laut durch, ohne auf Senden zu tippen. Antworten werden vorgelesen und das ganze Gespräch wird im Chat gespeichert, damit der Agent später danach handeln kann.</string>
     <string name="live_settings_experimental_note">Dies ist eine frühe Version. Rechnen Sie mit Ecken und Kanten in lauten Räumen, bei langen Pausen und mit manchen Spracherkennungen. Starten Sie ihn über die Taste im leeren Nachrichtenfeld oder über das +-Menü, während eine Aufgabe läuft.</string>
     <string name="live_settings_model">Live-Modus-Modell</string>

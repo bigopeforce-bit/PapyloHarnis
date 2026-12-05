@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">حالت زنده</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">آزمایشی</string>
     <string name="live_start">شروع حالت زنده</string>
     <string name="live_end">پایان حالت زنده</string>
@@ -39,7 +39,7 @@
         <item quantity="other">%1$d تبادل</item>
     </plurals>
     <string name="settings_page_live_desc">برنامه‌ریزی صوتی بدون استفاده از دست با مدل سریع</string>
-    <string name="live_settings_enable">حالت زنده</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">بدون زدن دکمهٔ ارسال، ایده‌ها را با صدای بلند بپرورانید. پاسخ‌ها با صدای بلند خوانده می‌شوند و تمام گفتگو در چت ذخیره می‌شود تا عامل بعداً بتواند بر اساس آن کار کند.</string>
     <string name="live_settings_experimental_note">این نسخهٔ اولیه است. در اتاق‌های پرصدا، مکث‌های طولانی و برخی موتورهای گفتار انتظار ناهمواری داشته باشید. آن را از دکمهٔ کادر پیام خالی یا منوی + هنگام اجرای یک کار شروع کنید.</string>
     <string name="live_settings_model">مدل حالت زنده</string>

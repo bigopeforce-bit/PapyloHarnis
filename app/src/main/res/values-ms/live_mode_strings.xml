@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"Mod Langsung"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"Eksperimen"</string>
     <string name="live_start">"Mulakan Mod Langsung"</string>
     <string name="live_end">"Tamatkan Mod Langsung"</string>
@@ -38,7 +38,7 @@
         <item quantity="other">"Pertukaran %1$d"</item>
     </plurals>
     <string name="settings_page_live_desc">"Perancangan suara bebas tangan pada model pantas"</string>
-    <string name="live_settings_enable">"Mod Langsung"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"Bercakap melalui idea tanpa mengetik hantar. Balasan dibaca dengan kuat dan keseluruhan perbualan disimpan ke sembang, jadi ejen boleh bertindak ke atasnya kemudian."</string>
     <string name="live_settings_experimental_note">"Ini adalah versi awal. Jangkakan tepi kasar dengan bilik yang bising, jeda panjang dan beberapa enjin pertuturan. Mulakannya dari butang pada kotak mesej kosong, atau dari menu + semasa tugasan dijalankan."</string>
     <string name="live_settings_model">"Model Mod Langsung"</string>

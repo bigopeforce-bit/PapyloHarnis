@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"நேரடி முறை"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"பரிசோதனை"</string>
     <string name="live_start">"நேரடி பயன்முறையைத் தொடங்கவும்"</string>
     <string name="live_end">"நேரலைப் பயன்முறையை முடிக்கவும்"</string>
@@ -39,7 +39,7 @@
         <item quantity="other">"%1$d பரிமாற்றங்கள்"</item>
     </plurals>
     <string name="settings_page_live_desc">"வேகமான மாடலில் ஹேண்ட்ஸ்-ஃப்ரீ குரல் திட்டமிடல்"</string>
-    <string name="live_settings_enable">"நேரடி முறை"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"அனுப்பு என்பதைத் தட்டாமல் யோசனைகள் மூலம் பேசுங்கள். பதில்கள் சத்தமாக வாசிக்கப்பட்டு, முழு உரையாடலும் அரட்டையில் சேமிக்கப்படும், எனவே ஏஜென்ட் அதைச் செயல்படுத்தலாம்."</string>
     <string name="live_settings_experimental_note">"இது ஒரு ஆரம்ப பதிப்பு. சத்தமில்லாத அறைகள், நீண்ட இடைநிறுத்தங்கள் மற்றும் சில பேச்சு இயந்திரங்களுடன் கடினமான விளிம்புகளை எதிர்பார்க்கலாம். வெற்று செய்தி பெட்டியில் உள்ள பொத்தானில் இருந்து அல்லது ஒரு பணி இயங்கும் போது + மெனுவிலிருந்து அதைத் தொடங்கவும்."</string>
     <string name="live_settings_model">"நேரடி முறை மாதிரி"</string>

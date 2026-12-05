@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">"Canlı Mod"</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">"Deneysel"</string>
     <string name="live_start">"Canlı Modu Başlat"</string>
     <string name="live_end">"Canlı Modu Sonlandır"</string>
@@ -39,7 +39,7 @@
         <item quantity="other">"%1$d borsaları"</item>
     </plurals>
     <string name="settings_page_live_desc">"Hızlı bir modelde eller serbest ses planlama"</string>
-    <string name="live_settings_enable">"Canlı Mod"</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">"Gönder\'e dokunmadan fikirler üzerinde konuşun. Yanıtlar yüksek sesle okunur ve tüm konuşma sohbete kaydedilir, böylece ajan daha sonra harekete geçebilir."</string>
     <string name="live_settings_experimental_note">"Bu erken bir versiyondur. Gürültülü odalar, uzun duraklamalar ve bazı konuşma motorları nedeniyle zorlu koşullar sizi bekliyor. Boş bir mesaj kutusundaki düğmeden veya bir görev çalışırken + menüsünden başlatın."</string>
     <string name="live_settings_model">"Canlı Mod modeli"</string>

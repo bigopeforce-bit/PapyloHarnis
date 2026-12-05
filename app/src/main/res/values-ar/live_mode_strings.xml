@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">الوضع المباشر</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">تجريبي</string>
     <string name="live_start">بدء الوضع المباشر</string>
     <string name="live_end">إنهاء الوضع المباشر</string>
@@ -43,7 +43,7 @@
         <item quantity="other">%1$d تبادل</item>
     </plurals>
     <string name="settings_page_live_desc">تخطيط صوتي بلا استخدام اليدين على نموذج سريع</string>
-    <string name="live_settings_enable">الوضع المباشر</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">تحدث عبر الأفكار من دون الضغط على إرسال. تُقرأ الردود بصوت عالٍ وتُحفَظ المحادثة كاملة في الدردشة، ليتمكن الوكيل من التصرف بناءً عليها لاحقًا.</string>
     <string name="live_settings_experimental_note">هذه نسخة مبكرة. توقّع بعض الخشونة في الغرف الصاخبة والوقفات الطويلة وبعض محركات الكلام. ابدأه من الزر في مربع الرسائل الفارغ، أو من قائمة + أثناء تشغيل مهمة.</string>
     <string name="live_settings_model">نموذج الوضع المباشر</string>

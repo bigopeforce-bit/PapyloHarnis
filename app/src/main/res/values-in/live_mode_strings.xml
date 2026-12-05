@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_title">Mode Langsung</string>
+    <string name="live_title">Jarvis</string>
     <string name="live_experimental">Eksperimental</string>
     <string name="live_start">Mulai Mode Langsung</string>
     <string name="live_end">Akhiri Mode Langsung</string>
@@ -38,7 +38,7 @@
         <item quantity="other">%1$d pertukaran</item>
     </plurals>
     <string name="settings_page_live_desc">Perencanaan suara bebas tangan dengan model cepat</string>
-    <string name="live_settings_enable">Mode Langsung</string>
+    <string name="live_settings_enable">Jarvis (Live Mode)</string>
     <string name="live_settings_enable_desc">Pikirkan ide dengan suara tanpa mengetuk kirim. Balasan dibacakan dan seluruh percakapan disimpan ke chat, sehingga agen bisa bertindak nanti.</string>
     <string name="live_settings_experimental_note">Ini versi awal. Perkirakan hal kasar di ruangan bising, jeda panjang, dan sebagian mesin suara. Mulai dari tombol di kotak pesan kosong, atau dari menu + saat tugas berjalan.</string>
     <string name="live_settings_model">Model Mode Langsung</string>
