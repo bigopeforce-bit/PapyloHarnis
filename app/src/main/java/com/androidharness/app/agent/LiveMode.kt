@@ -63,6 +63,7 @@ object LiveMode {
                     "it, tell the user in one sentence that the agent is on it.",
             )
         }
+        append("\n\n").append(JarvisGuide.guide())
     }
 
     fun startTaskSchema(): ToolSchema = ToolSchema(
