@@ -230,8 +230,12 @@ class LiveModeSession(
             if (started != null) c.tts.state.first { it.messageId != id || it.phase == TtsPhase.IDLE }
         }
         if (!closed && _state.value.phase != LivePhase.PAUSED) {
-            _state.update { it.copy(phase = LivePhase.LISTENING) }
-            listener.resume()
+            if (settings.liveMode.listenAfterReply) {
+                _state.update { it.copy(phase = LivePhase.LISTENING) }
+                listener.resume()
+            } else {
+                _state.update { it.copy(phase = LivePhase.PAUSED) }
+            }
         }
     }
 

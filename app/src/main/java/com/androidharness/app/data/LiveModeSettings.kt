@@ -27,6 +27,12 @@ data class LiveModeSettings(
     val speakReplies: Boolean = true,
     /** Quiet time after speech before an utterance is treated as finished. */
     val silenceMs: Int = DEFAULT_SILENCE_MS,
+    /** Jarvis assistant persona/name spoken style. */
+    val persona: String = "jarvis",
+    /** Listen again after speaking a reply. */
+    val listenAfterReply: Boolean = true,
+    /** Speak short progress/status updates when available. */
+    val speakProgress: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_SILENCE_MS = 1_200
